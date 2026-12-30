@@ -1,0 +1,192 @@
+/* ==========================================================
+ * 西北大学官网 JavaScript 实践 —— 样式表
+ * 文件：css/style.css
+ * 作用：页面整体布局、轮播图、新闻列表的样式
+ * ========================================================== */
+
+/* 全局重置：去掉浏览器默认边距，统一盒模型 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ---------- 页头 ---------- */
+.site-header {
+    background: #1f4e9c;
+    color: #fff;
+}
+
+.header-inner {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-name {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.logo-en {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.nav a {
+    color: #fff;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 轮播图 ---------- */
+.banner-section {
+    width: 1200px;
+    margin: 20px auto;
+}
+
+.banner {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+/* 每一张轮播图：默认隐藏，只显示当前一张 */
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.banner-slide.active {
+    opacity: 1;
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 轮播指示点（小圆点）容器 */
+.banner-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.banner-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+}
+
+.banner-dot.active {
+    background: #fff;
+}
+
+/* ---------- 新闻列表 ---------- */
+.news-section {
+    width: 1200px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 24px 28px;
+    border-radius: 6px;
+}
+
+.news-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1f4e9c;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.news-title {
+    font-size: 20px;
+    color: #1f4e9c;
+}
+
+.more-link {
+    font-size: 13px;
+    color: #666;
+}
+
+.news-list {
+    list-style: none;
+}
+
+.news-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 4px;
+    border-bottom: 1px dashed #e5e5e5;
+}
+
+.news-list li:last-child {
+    border-bottom: none;
+}
+
+.news-item-title {
+    font-size: 15px;
+    color: #333;
+}
+
+.news-item-title:hover {
+    color: #1f4e9c;
+}
+
+.news-item-date {
+    font-size: 13px;
+    color: #999;
+    margin-left: 16px;
+}
+
+.loading {
+    color: #999;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    padding: 24px 0;
+}

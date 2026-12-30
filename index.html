@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西北大学官网 JavaScript 实践</title>
+    <!-- 引入外部 CSS 样式文件 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============ 页头：学校名称与导航（仿照西北大学官网首页） ============ -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-name">西北大学</span>
+                <span class="logo-en">NORTHWEST UNIVERSITY</span>
+            </div>
+            <nav class="nav">
+                <a href="#">学校概况</a>
+                <a href="#">机构设置</a>
+                <a href="#">师资人才</a>
+                <a href="#">教育教学</a>
+                <a href="#">科学研究</a>
+                <a href="#">合作交流</a>
+                <a href="#">招生就业</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ 第一部分：图片轮播（Banner 轮播） ============ -->
+    <section class="banner-section">
+        <!-- 轮播容器：banner.js 会把图片数组渲染进这个容器 -->
+        <div id="banner" class="banner">
+            <!-- 图片与指示点由 JS 动态生成 -->
+        </div>
+    </section>
+
+    <!-- ============ 第二部分：新闻列表（使用 XHR 查询数据） ============ -->
+    <section class="news-section">
+        <div class="news-head">
+            <h2 class="news-title">西大要闻</h2>
+            <a class="more-link" href="https://news.nwu.edu.cn/" target="_blank">查看更多 &gt;&gt;</a>
+        </div>
+
+        <!-- 新闻列表容器：news.js 里通过 XHR 取到 JSON 后，把条目渲染进这里 -->
+        <ul id="newsList" class="news-list">
+            <!-- 加载中的提示，数据返回后会被替换 -->
+            <li class="loading">新闻加载中……</li>
+        </ul>
+    </section>
+
+    <footer class="site-footer">
+        <p>Copyright © 2026 Northwest University. 本页面仅用于 JavaScript 课程实践练习。</p>
+    </footer>
+
+    <!-- ============ 第三部分：在 HTML 中引入并调用外部 JS 文件 ============ -->
+    <!-- 1. 轮播脚本 -->
+    <script src="js/banner.js"></script>
+    <!-- 2. 新闻列表（XHR）脚本 -->
+    <script src="js/news.js"></script>
+</body>
+</html>
